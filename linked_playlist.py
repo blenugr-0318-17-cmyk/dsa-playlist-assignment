@@ -209,4 +209,76 @@ class DoublyLinkedPlaylist:
             target.prev = new_node
 
         self.size += 1
+    def remove_song(self, song_id):
+        if self.head is None:
+            print("Playlist is empty; cannot remove song.")
+            return False
+
+        curr = self.head
+        while curr is not None and curr.song.song_id != song_id:
+            curr = curr.next
+
+        if curr is None:
+            print(f"Song ID {song_id!r} not found.")
+            return False
+
+        successor = curr.next
+        predecessor = curr.prev
+
+        if curr is self.head and curr is self.tail:
+            self.head = self.tail = None
+        elif curr is self.head:
+            self.head = successor
+            self.head.prev = None
+        elif curr is self.tail:
+            self.tail = predecessor
+            self.tail.next = None
+        else:
+            predecessor.next = successor
+            successor.prev = predecessor
+
+        if curr is self.current:
+            if self.head is None:
+                self.current = None
+            elif successor is not None:
+                self.current = successor
+            else:
+                self.current = predecessor
+
+        curr.next = None
+        curr.prev = None
+        self.size -= 1
+        return True
+
+    def search_song(self, title):
+        matches = []
+        target = title.lower()
+        curr = self.head
+        while curr is not None:
+            if curr.song.title.lower() == target:
+                matches.append(curr.song)
+            curr = curr.next
+        return matches
+    def current_song(self):
+        return self.current.song if self.current is not None else None
+
+    def next_song(self):
+        if self.current is None:
+            print("Playlist is empty.")
+            return None
+        if self.current.next is None:
+            print("Already at the end of the playlist.")
+            return self.current.song
+        self.current = self.current.next
+        return self.current.song
+
+    def previous_song(self):
+        if self.current is None:
+            print("Playlist is empty.")
+            return None
+        if self.current.prev is None:
+            print("Already at the start of the playlist.")
+            return self.current.song
+        self.current = self.current.prev
+        return self.current.song
  
