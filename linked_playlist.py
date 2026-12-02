@@ -160,4 +160,53 @@ class SinglyLinkedPlaylist:
 
         self.head = prev_node
         self.tail = old_head
+class DoublyLinkedPlaylist:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+        self.current = None
+        self.size = 0
+
+    def _validate_song(self, song):
+        if not isinstance(song, Song):
+            raise TypeError("Expected a Song instance.")
+        if not isinstance(song.duration, int) or isinstance(song.duration, bool) or song.duration <= 0:
+            raise ValueError("Song duration must be a positive integer.")
+        curr = self.head
+        while curr is not None:
+            if curr.song.song_id == song.song_id:
+                raise ValueError(f"Duplicate song_id {song.song_id!r} rejected.")
+            curr = curr.next
+
+    def add_song(self, song):
+        self.insert_song(self.size, song)
+
+    def insert_song(self, position, song):
+        if not isinstance(position, int) or isinstance(position, bool) or position < 0 or position > self.size:
+            raise IndexError(f"Position {position} out of range [0, {self.size}].")
+        self._validate_song(song)
+
+        new_node = DoublyNode(song)
+
+        if self.size == 0:
+            self.head = self.tail = self.current = new_node
+        elif position == 0:
+            new_node.next = self.head
+            self.head.prev = new_node
+            self.head = new_node
+        elif position == self.size:
+            new_node.prev = self.tail
+            self.tail.next = new_node
+            self.tail = new_node
+        else:
+            target = self.head
+            for _ in range(position):
+                target = target.next
+            prev_node = target.prev
+            new_node.prev = prev_node
+            new_node.next = target
+            prev_node.next = new_node
+            target.prev = new_node
+
+        self.size += 1
  
