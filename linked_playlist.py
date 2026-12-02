@@ -331,6 +331,35 @@ class CircularSinglyLinkedPlaylist:
             curr = curr.next
             if curr is self.head:
                 break
+    def add_song(self, song):
+        self.insert_song(self.size, song)
+
+    def insert_song(self, position, song):
+        if not isinstance(position, int) or isinstance(position, bool) or position < 0 or position > self.size:
+            raise IndexError(f"Position {position} out of range [0, {self.size}].")
+        self._validate_song(song)
+
+        new_node = CircularNode(song)
+
+        if self.size == 0:
+            new_node.next = new_node
+            self.head = self.tail = self.current = new_node
+        elif position == 0:
+            new_node.next = self.head
+            self.head = new_node
+            self.tail.next = self.head
+        elif position == self.size:
+            new_node.next = self.head
+            self.tail.next = new_node
+            self.tail = new_node
+        else:
+            prev_node = self.head
+            for _ in range(position - 1):
+                prev_node = prev_node.next
+            new_node.next = prev_node.next
+            prev_node.next = new_node
+
+        self.size += 1
                 
 
  
