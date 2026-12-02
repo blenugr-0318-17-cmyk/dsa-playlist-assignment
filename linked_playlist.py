@@ -310,4 +310,27 @@ class DoublyLinkedPlaylist:
             curr = curr.prev 
 
         self.head, self.tail = self.tail, self.head
+class CircularSinglyLinkedPlaylist:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+        self.current = None
+        self.size = 0
+
+    def _validate_song(self, song):
+        if not isinstance(song, Song):
+            raise TypeError("Expected a Song instance.")
+        if not isinstance(song.duration, int) or isinstance(song.duration, bool) or song.duration <= 0:
+            raise ValueError("Song duration must be a positive integer.")
+        if self.head is None:
+            return
+        curr = self.head
+        while True:
+            if curr.song.song_id == song.song_id:
+                raise ValueError(f"Duplicate song_id {song.song_id!r} rejected.")
+            curr = curr.next
+            if curr is self.head:
+                break
+                
+
  
