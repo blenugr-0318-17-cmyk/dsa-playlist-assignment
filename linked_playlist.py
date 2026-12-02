@@ -116,4 +116,25 @@ class SinglyLinkedPlaylist:
 
     def current_song(self):
         return self.current.song if self.current is not None else None
+    def next_song(self):
+        if self.current is None:
+            print("Playlist is empty.")
+            return None
+        if self.current.next is None:
+            print("Already at the end of the playlist.")
+            return self.current.song
+        self.current = self.current.next
+        return self.current.song
+
+    def display_playlist(self):
+        if self.head is None:
+            print("[Empty Singly Playlist]")
+            return
+        curr = self.head
+        index = 0
+        while curr is not None:
+            marker = " <-- CURRENT" if curr is self.current else ""
+            print(f"{index}. {curr.song}{marker}")
+            curr = curr.next
+            index += 1
  
