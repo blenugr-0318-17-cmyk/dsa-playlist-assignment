@@ -137,4 +137,27 @@ class SinglyLinkedPlaylist:
             print(f"{index}. {curr.song}{marker}")
             curr = curr.next
             index += 1
+    def total_duration(self):
+        total = 0
+        curr = self.head
+        while curr is not None:
+            total += curr.song.duration
+            curr = curr.next
+        return total
+
+    def reverse_playlist(self):
+        if self.size <= 1:
+            return
+        old_head = self.head
+        prev_node = None
+        curr = self.head
+
+        while curr is not None:
+            nxt = curr.next
+            curr.next = prev_node
+            prev_node = curr
+            curr = nxt
+
+        self.head = prev_node
+        self.tail = old_head
  
