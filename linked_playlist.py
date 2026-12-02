@@ -360,6 +360,115 @@ class CircularSinglyLinkedPlaylist:
             prev_node.next = new_node
 
         self.size += 1
-                
+   def remove_song(self, song_id):
+      if self.head is None:
+          print("Playlist is empty; cannot remove song.")
+          return False
+
+        prev_node = self.tail
+        curr = self.head
+        found = False
+
+        while True:
+            if curr.song.song_id == song_id:
+                found = True
+                break
+            prev_node = curr
+            curr = curr.next
+            if curr is self.head:
+                break
+
+        if not found:
+            print(f"Song ID {song_id!r} not found.")
+            return False
+
+        successor = curr.next
+
+        if self.size == 1:
+            self.head = self.tail = self.current = None
+        else:
+            if curr is self.head:
+                self.head = successor
+                self.tail.next = self.head
+            elif curr is self.tail:
+                prev_node.next = self.head
+                self.tail = prev_node
+            else:
+                prev_node.next = successor
+
+            if curr is self.current:
+                self.current = successor
+
+        curr.next = None
+        self.size -= 1
+        return True
+
+    def search_song(self, title):
+        matches = []
+        if self.head is None:
+            return matches
+        target = title.lower()
+        curr = self.head
+        while True:
+            if curr.song.title.lower() == target:
+                matches.append(curr.song)
+            curr = curr.next
+            if curr is self.head:
+                break
+        return matches
+
+    def current_song(self):
+        return self.current.song if self.current is not None else None
+    def next_song(self):
+        if self.current is None:
+            print("Playlist is empty.")
+            return None
+        self.current = self.current.next
+        return self.current.song
+
+    def display_playlist(self):
+        if self.head is None:
+            print("[Empty Circular Playlist]")
+            return
+        curr = self.head
+        index = 0
+        while True:
+            marker = " <-- CURRENT" if curr is self.current else ""
+            print(f"{index}. {curr.song}{marker}")
+            curr = curr.next
+            index += 1
+            if curr is self.head:
+                break
+
+    def total_duration(self):
+        if self.head is None:
+            return 0
+        total = 0
+        curr = self.head
+        while True:
+            total += curr.song.duration
+            curr = curr.next
+            if curr is self.head:
+                break
+        return total
+
+    def reverse_playlist(self):
+        if self.size <= 1:
+            return
+        old_head = self.head
+        prev_node = self.tail
+        curr = self.head
+
+        while True:
+            nxt = curr.next
+            curr.next = prev_node
+            prev_node = curr
+            curr = nxt
+            if curr is old_head:
+                break
+
+        self.head = prev_node
+        self.tail = old_head
+        self.tail.next = self.head
 
  
