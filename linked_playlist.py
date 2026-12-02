@@ -104,3 +104,16 @@ class SinglyLinkedPlaylist:
         curr.next = None
         self.size -= 1
         return True
+    def search_song(self, title):
+        matches = []
+        target = title.lower()
+        curr = self.head
+        while curr is not None:
+            if curr.song.title.lower() == target:
+                matches.append(curr.song)
+            curr = curr.next
+        return matches
+
+    def current_song(self):
+        return self.current.song if self.current is not None else None
+ 
