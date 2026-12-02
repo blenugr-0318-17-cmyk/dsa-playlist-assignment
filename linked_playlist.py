@@ -281,4 +281,33 @@ class DoublyLinkedPlaylist:
             return self.current.song
         self.current = self.current.prev
         return self.current.song
+    def display_playlist(self):
+        if self.head is None:
+            print("[Empty Doubly Playlist]")
+            return
+        curr = self.head
+        index = 0
+        while curr is not None:
+            marker = " <-- CURRENT" if curr is self.current else ""
+            print(f"{index}. {curr.song}{marker}")
+            curr = curr.next
+            index += 1
+
+    def total_duration(self):
+        total = 0
+        curr = self.head
+        while curr is not None:
+            total += curr.song.duration
+            curr = curr.next
+        return total
+
+    def reverse_playlist(self):
+        if self.size <= 1:
+            return
+        curr = self.head
+        while curr is not None:
+            curr.prev, curr.next = curr.next, curr.prev
+            curr = curr.prev 
+
+        self.head, self.tail = self.tail, self.head
  
