@@ -45,3 +45,62 @@ class SinglyLinkedPlaylist:
 
     def add_song(self, song):
         self.insert_song(self.size, song)
+    def insert_song(self, position, song):
+        if not isinstance(position, int) or isinstance(position, bool) or position < 0 or position > self.size:
+            raise IndexError(f"Position {position} out of range [0, {self.size}].")
+        self._validate_song(song)
+
+        new_node = SinglyNode(song)
+
+        if self.size == 0:
+            self.head = self.tail = self.current = new_node
+        elif position == 0:
+            new_node.next = self.head
+            self.head = new_node
+        elif position == self.size:
+            self.tail.next = new_node
+            self.tail = new_node
+        else:
+            prev_node = self.head
+            for _ in range(position - 1):
+                prev_node = prev_node.next
+            new_node.next = prev_node.next
+            prev_node.next = new_node
+
+        self.size += 1
+
+    def remove_song(self, song_id):
+        if self.head is None:
+            print("Playlist is empty; cannot remove song.")
+            return False
+
+        prev_node = None
+        curr = self.head
+
+        while curr is not None and curr.song.song_id != song_id:
+            prev_node = curr
+            curr = curr.next
+
+        if curr is None:
+            print(f"Song ID {song_id!r} not found.")
+            return False
+        if curr is self.head and curr is self.tail:
+            self.head = self.tail = None
+        elif curr is self.head:
+            self.head = curr.next
+        elif curr is self.tail:
+            prev_node.next = None
+            self.tail = prev_node
+        else:
+            prev_node.next = curr.next
+        if curr is self.current:
+            if self.head is None:
+                self.current = None
+            elif curr.next is not None:
+                self.current = curr.next
+            else:
+                self.current = prev_node
+
+        curr.next = None
+        self.size -= 1
+        return True
