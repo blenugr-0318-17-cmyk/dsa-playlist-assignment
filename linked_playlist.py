@@ -74,44 +74,40 @@ class SinglyLinkedPlaylist:
         self.size += 1
 
   
-        def remove_song(self, song_id):
+        
+  def remove_song(self, song_id):
         if self.head is None:
             print("Playlist is empty; cannot remove song.")
             return False
 
-        prev_node = self.tail
+        prev_node = None
         curr = self.head
-        found = False
 
-        while True:
-            if curr.song.song_id == song_id:
-                found = True
-                break
+        while curr is not None and curr.song.song_id != song_id:
             prev_node = curr
             curr = curr.next
-            if curr is self.head:
-                break
 
-        if not found:
+        if curr is None:
             print(f"Song ID {song_id!r} not found.")
             return False
 
-        successor = curr.next
-
-        if self.size == 1:
-            self.head = self.tail = self.current = None
+        if curr is self.head and curr is self.tail:
+            self.head = self.tail = None
+        elif curr is self.head:
+            self.head = curr.next
+        elif curr is self.tail:
+            prev_node.next = None
+            self.tail = prev_node
         else:
-            if curr is self.head:
-                self.head = successor
-                self.tail.next = self.head
-            elif curr is self.tail:
-                prev_node.next = self.head
-                self.tail = prev_node
-            else:
-                prev_node.next = successor
+            prev_node.next = curr.next
 
-            if curr is self.current:
-                self.current = successor
+        if curr is self.current:
+            if self.head is None:
+                self.current = None
+            elif curr.next is not None:
+                self.current = curr.next
+            else:
+                self.current = prev_node
 
         curr.next = None
         self.size -= 1
