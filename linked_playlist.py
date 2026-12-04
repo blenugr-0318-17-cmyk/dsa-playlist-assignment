@@ -6,6 +6,10 @@ class Song:
         self.album = album
         self.duration = duration
 
+    def __str__(self):
+        mins, secs = divmod(self.duration, 60)
+        return f"{self.title} - {self.artist} ({self.album}) [{mins}:{secs:02d}]"
+
 
 class SinglyNode:
     def __init__(self, song):
