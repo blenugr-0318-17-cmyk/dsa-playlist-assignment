@@ -29,6 +29,7 @@ class CircularNode:
         self.song = song
         self.next = None
 
+
 class SinglyLinkedPlaylist:
     def __init__(self):
         self.head = None
@@ -49,6 +50,7 @@ class SinglyLinkedPlaylist:
 
     def add_song(self, song):
         self.insert_song(self.size, song)
+
     def insert_song(self, position, song):
         if not isinstance(position, int) or isinstance(position, bool) or position < 0 or position > self.size:
             raise IndexError(f"Position {position} out of range [0, {self.size}].")
@@ -73,9 +75,7 @@ class SinglyLinkedPlaylist:
 
         self.size += 1
 
-  
-        
-  def remove_song(self, song_id):
+    def remove_song(self, song_id):
         if self.head is None:
             print("Playlist is empty; cannot remove song.")
             return False
@@ -112,6 +112,7 @@ class SinglyLinkedPlaylist:
         curr.next = None
         self.size -= 1
         return True
+
     def search_song(self, title):
         matches = []
         target = title.lower()
@@ -124,6 +125,7 @@ class SinglyLinkedPlaylist:
 
     def current_song(self):
         return self.current.song if self.current is not None else None
+
     def next_song(self):
         if self.current is None:
             print("Playlist is empty.")
@@ -145,6 +147,7 @@ class SinglyLinkedPlaylist:
             print(f"{index}. {curr.song}{marker}")
             curr = curr.next
             index += 1
+
     def total_duration(self):
         total = 0
         curr = self.head
@@ -168,6 +171,8 @@ class SinglyLinkedPlaylist:
 
         self.head = prev_node
         self.tail = old_head
+
+
 class DoublyLinkedPlaylist:
     def __init__(self):
         self.head = None
@@ -217,6 +222,7 @@ class DoublyLinkedPlaylist:
             target.prev = new_node
 
         self.size += 1
+
     def remove_song(self, song_id):
         if self.head is None:
             print("Playlist is empty; cannot remove song.")
@@ -267,6 +273,7 @@ class DoublyLinkedPlaylist:
                 matches.append(curr.song)
             curr = curr.next
         return matches
+
     def current_song(self):
         return self.current.song if self.current is not None else None
 
@@ -289,6 +296,7 @@ class DoublyLinkedPlaylist:
             return self.current.song
         self.current = self.current.prev
         return self.current.song
+
     def display_playlist(self):
         if self.head is None:
             print("[Empty Doubly Playlist]")
@@ -315,9 +323,11 @@ class DoublyLinkedPlaylist:
         curr = self.head
         while curr is not None:
             curr.prev, curr.next = curr.next, curr.prev
-            curr = curr.prev 
+            curr = curr.prev
 
         self.head, self.tail = self.tail, self.head
+
+
 class CircularSinglyLinkedPlaylist:
     def __init__(self):
         self.head = None
@@ -339,6 +349,7 @@ class CircularSinglyLinkedPlaylist:
             curr = curr.next
             if curr is self.head:
                 break
+
     def add_song(self, song):
         self.insert_song(self.size, song)
 
@@ -368,10 +379,11 @@ class CircularSinglyLinkedPlaylist:
             prev_node.next = new_node
 
         self.size += 1
-   def remove_song(self, song_id):
-      if self.head is None:
-          print("Playlist is empty; cannot remove song.")
-          return False
+
+    def remove_song(self, song_id):
+        if self.head is None:
+            print("Playlist is empty; cannot remove song.")
+            return False
 
         prev_node = self.tail
         curr = self.head
@@ -427,6 +439,7 @@ class CircularSinglyLinkedPlaylist:
 
     def current_song(self):
         return self.current.song if self.current is not None else None
+
     def next_song(self):
         if self.current is None:
             print("Playlist is empty.")
@@ -478,5 +491,3 @@ class CircularSinglyLinkedPlaylist:
         self.head = prev_node
         self.tail = old_head
         self.tail.next = self.head
-
- 
