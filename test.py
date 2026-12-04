@@ -4,7 +4,22 @@ from linked_playlist import (
     DoublyLinkedPlaylist,
     CircularSinglyLinkedPlaylist,
 )
-ssage}")
+
+
+def make_sample_songs():
+    """Return three fresh songs whose durations total 620 seconds.
+
+    A + C = 380 (used by the circular deletion check after removing B).
+    """
+    a = Song(1, "Cherry-coloured Funk", "Cocteau Twins", "Heaven or Las Vegas", 180)
+    b = Song(2, "Hyperballad", "Björk", "Post", 240)
+    c = Song(3, "Pearly Dewdrops' Drops", "Cocteau Twins", "The Moon and the Melodies", 200)
+    return a, b, c
+
+
+def check(condition, message):
+    if condition:
+        print(f"[PASS] {message}")
     else:
         print(f"[FAIL] {message}")
 
@@ -40,7 +55,8 @@ def run_section_7_demo():
         print("[PASS] Advancing past tail in Singly keeps Pearly Dewdrops' Drops selected.")
     else:
         print("[FAIL] Singly boundary changed current song unexpectedly.")
-# 2. Doubly Linked List Demo
+
+    # 2. Doubly Linked List Demo
     d_list = DoublyLinkedPlaylist()
     a, b, c = make_sample_songs()
     d_list.add_song(a)
@@ -54,7 +70,8 @@ def run_section_7_demo():
         print("[PASS] Doubly previous_song() steps back to Hyperballad.")
     else:
         print("[FAIL] Doubly previous_song() failed.")
-# 3. Circular Linked List Demo & Deletion + Reversal
+
+    # 3. Circular Linked List Demo & Deletion + Reversal
     c_list = CircularSinglyLinkedPlaylist()
     a, b, c = make_sample_songs()
     c_list.add_song(a)
@@ -84,7 +101,7 @@ def run_section_7_demo():
         and c_list.tail.next is c_list.head
         and c_list.current_song() == c
     ):
-        print("[PASS] Reversed circular list is C -> A -> C with C still selected.")
+        print("[PASS] Reversed circular list is C -> A (circular) with C still selected.")
     else:
         print("[FAIL] Circular reversal pointers or selection failed.")
 
